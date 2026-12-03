@@ -20,8 +20,6 @@
 - no permanent leader, so that we don't have a single point of failure
 
 
-- [ ]
-
 ```mermaid
 graph TD
     C[Client] --> L[Leader]
