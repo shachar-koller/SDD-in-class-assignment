@@ -1,0 +1,19 @@
+groups:
+  - name: dynamo
+    rules:
+      - alert: NodeDown
+        expr: up{job="dynamo-direct"} == 0
+        for: 10s
+        labels: {severity: warning}
+      - alert: HighQuorumFailures
+        expr: sum(rate(dynamo_quorum_failures_total[1m])) > 1
+        for: 30s
+        labels: {severity: warning}
+      - alert: PendingHints
+        expr: dynamo_pending_hints > 100
+        for: 1m
+        labels: {severity: warning}
+      - alert: SlowWrites
+        expr: histogram_quantile(0.95,sum by(le)(rate(dynamo_request_duration_seconds_bucket{operation="put"}[1m]))) > 0.1
+        for: 30s
+        labels: {severity: warning}

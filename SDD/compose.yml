@@ -1,0 +1,88 @@
+x-node: &node
+  build: .
+  restart: unless-stopped
+  environment: &node-env
+    PORT: 8080
+    N: ${N:-3}
+    R: ${R:-2}
+    W: ${W:-2}
+    DATA_DIR: /data
+    ADMIN_TOKEN: ${ADMIN_TOKEN:-local-demo-token}
+    OTEL_EXPORTER_OTLP_ENDPOINT: http://collector:4318
+    OTEL_EXPORTER_OTLP_PROTOCOL: http/protobuf
+    OTEL_LOGS_EXPORTER: otlp
+    OTEL_METRICS_EXPORTER: otlp
+    OTEL_TRACES_EXPORTER: otlp
+    OTEL_INSTRUMENTATION_JAVA_UTIL_LOGGING_ENABLED: "true"
+    OTEL_METRIC_EXPORT_INTERVAL: 5000
+    MEMBERS: n1=http://n1:8080,n2=http://n2:8080,n3=http://n3:8080,n4=http://n4:8080,n5=http://n5:8080
+services:
+  n1:
+    <<: *node
+    environment:
+      <<: *node-env
+      NODE_ID: n1
+      OTEL_SERVICE_NAME: dynamo-n1
+    ports: ["127.0.0.1:8081:8080"]
+    volumes: ["data1:/data"]
+  n2:
+    <<: *node
+    environment:
+      <<: *node-env
+      NODE_ID: n2
+      OTEL_SERVICE_NAME: dynamo-n2
+    ports: ["127.0.0.1:8082:8080"]
+    volumes: ["data2:/data"]
+  n3:
+    <<: *node
+    environment:
+      <<: *node-env
+      NODE_ID: n3
+      OTEL_SERVICE_NAME: dynamo-n3
+    ports: ["127.0.0.1:8083:8080"]
+    volumes: ["data3:/data"]
+  n4:
+    <<: *node
+    environment:
+      <<: *node-env
+      NODE_ID: n4
+      OTEL_SERVICE_NAME: dynamo-n4
+    ports: ["127.0.0.1:8084:8080"]
+    volumes: ["data4:/data"]
+  n5:
+    <<: *node
+    environment:
+      <<: *node-env
+      NODE_ID: n5
+      OTEL_SERVICE_NAME: dynamo-n5
+    ports: ["127.0.0.1:8085:8080"]
+    volumes: ["data5:/data"]
+  collector:
+    image: otel/opentelemetry-collector-contrib:0.120.0
+    command: ["--config=/etc/otelcol-contrib/config.yaml"]
+    volumes: ["./observability/collector.yml:/etc/otelcol-contrib/config.yaml:ro"]
+  prometheus:
+    image: prom/prometheus:v3.2.1
+    ports: ["127.0.0.1:9090:9090"]
+    volumes:
+      - ./observability/prometheus.yml:/etc/prometheus/prometheus.yml:ro
+      - ./observability/rules.yml:/etc/prometheus/rules.yml:ro
+  loki:
+    image: grafana/loki:3.4.2
+    command: ["-config.file=/etc/loki/local-config.yaml"]
+  tempo:
+    image: grafana/tempo:2.7.1
+    command: ["-config.file=/etc/tempo.yml"]
+    volumes: ["./observability/tempo.yml:/etc/tempo.yml:ro"]
+  grafana:
+    image: grafana/grafana:11.5.2
+    ports: ["127.0.0.1:3000:3000"]
+    volumes:
+      - ./observability/grafana/provisioning:/etc/grafana/provisioning:ro
+      - ./observability/grafana/dashboards:/var/lib/grafana/dashboards:ro
+volumes:
+  data1:
+  data2:
+  data3:
+  data4:
+  data5:
