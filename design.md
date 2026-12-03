@@ -5,9 +5,10 @@
 
 ## 2. Functional Requirements
 - always available to write always always always
-- 
 
 ## 3. High-Level Architecture
+- we need a database avail 24/7 for users to add to cart and never fail
+
 ## 4. System Components
 ### 4.1 Request Coordinator
 ### 4.2 Partitioning
