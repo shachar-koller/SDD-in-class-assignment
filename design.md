@@ -19,6 +19,8 @@
   - for example we don't really need to be strongly consistent. we're okay with nodes going out of date slightly if it means 100% availability
 
 ## 4. System Components
+- 
+
 ### 4.1 Request Coordinator
 ### 4.2 Partitioning
 ### 4.3 Persistent Storage
