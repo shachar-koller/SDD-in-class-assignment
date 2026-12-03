@@ -16,33 +16,33 @@ services:
   n1:
     <<: *node
     environment: { <<: *node-env, NODE_ID: n1 }
-    ports: ["127.0.0.1:8081:8080"]
+    ports: ["127.0.0.1:8181:8080"]
     volumes: ["data1:/data"]
   n2:
     <<: *node
     environment: { <<: *node-env, NODE_ID: n2 }
-    ports: ["127.0.0.1:8082:8080"]
+    ports: ["127.0.0.1:8182:8080"]
     volumes: ["data2:/data"]
   n3:
     <<: *node
     environment: { <<: *node-env, NODE_ID: n3 }
-    ports: ["127.0.0.1:8083:8080"]
+    ports: ["127.0.0.1:8183:8080"]
     volumes: ["data3:/data"]
   n4:
     <<: *node
     environment: { <<: *node-env, NODE_ID: n4 }
-    ports: ["127.0.0.1:8084:8080"]
+    ports: ["127.0.0.1:8184:8080"]
     volumes: ["data4:/data"]
   n5:
     <<: *node
     environment: { <<: *node-env, NODE_ID: n5 }
-    ports: ["127.0.0.1:8085:8080"]
+    ports: ["127.0.0.1:8185:8080"]
     volumes: ["data5:/data"]
   n6:
     <<: *node
     profiles: ["spare"]
     environment: { <<: *node-env, NODE_ID: n6 }
-    ports: ["127.0.0.1:8086:8080"]
+    ports: ["127.0.0.1:8186:8080"]
     volumes: ["data6:/data"]
   collector:
     image: otel/opentelemetry-collector-contrib:0.120.0
@@ -54,13 +54,13 @@ services:
     volumes: ["./observability/tempo.yml:/etc/dynamo/tempo.yml:ro"]
   prometheus:
     image: prom/prometheus:v3.2.1
-    ports: ["127.0.0.1:9090:9090"]
+    ports: ["127.0.0.1:9190:9090"]
     volumes:
       - ./observability/prometheus.yml:/etc/prometheus/prometheus.yml:ro
       - ./observability/alerts.yml:/etc/prometheus/alerts.yml:ro
   grafana:
     image: grafana/grafana:11.5.2
-    ports: ["127.0.0.1:3000:3000"]
+    ports: ["127.0.0.1:3100:3000"]
     volumes:
       - ./observability/grafana/provisioning:/etc/grafana/provisioning:ro
       - ./observability/grafana/dashboards:/var/lib/grafana/dashboards:ro

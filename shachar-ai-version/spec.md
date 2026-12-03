@@ -16,12 +16,12 @@ An acknowledgment means the configured number of independent processes committed
 | F | Start a new member and change membership | The change propagates and its intended keys migrate while the cluster remains online |
 | G | Observe and operate an experiment | A local authenticated console, metrics and traces, failure controls, and a runnable load generator |
 
-## Implementation plan and verification
+## Implementation sequence
 
-1. Establish the ring, causal model and transactional storage. Verify ring uniqueness, siblings and disk reopen.
-2. Wire the peer and client APIs, then test binary values, quorum counting and deadlines.
-3. Add gossip, handoff and digest repair, then exercise process crashes, partitions, recovery and topology changes.
-4. Add the console, metrics and traces, then run the deployment and measure steady-state latency and success rates.
-5. Compare observations with the targets in `design.md` and record measurement limits.
+- [x] Establish the ring, causal model and transactional storage. Verify ring uniqueness, siblings and disk reopen.
+- [x] Wire the peer and client APIs, then test binary values, quorum counting and deadlines.
+- [x] Add gossip, handoff and digest repair, then exercise process crashes, partitions, recovery and topology changes.
+- [x] Add the console, metrics and traces. Start the deployment and verify the dashboard and an end-to-end trace.
+- [x] Compare the reference load run with the targets in `design.md` and record measurement limits.
 
 The principles, scenarios, plan and verification follow the [Spec Kit Quickstart](https://github.github.com/spec-kit/quickstart.html). The prototype is inspired by the [Dynamo paper](https://www.amazon.science/publications/dynamo-amazons-highly-available-key-value-store).

@@ -2,6 +2,7 @@ package main
 
 import (
 	"context"
+	"crypto/subtle"
 	"errors"
 	"fmt"
 	"log/slog"
@@ -32,7 +33,7 @@ func env(name, fallback string) string {
 
 func run() error {
 	id := env("NODE_ID", "n1")
-	origins := env("MEMBERS", "n1=http://127.0.0.1:8081,n2=http://127.0.0.1:8082,n3=http://127.0.0.1:8083,n4=http://127.0.0.1:8084,n5=http://127.0.0.1:8085")
+	origins := env("MEMBERS", "n1=http://127.0.0.1:8181,n2=http://127.0.0.1:8182,n3=http://127.0.0.1:8183,n4=http://127.0.0.1:8184,n5=http://127.0.0.1:8185")
 	cfg := dynamo.Config{
 		ID: id, Directory: env("DATA_DIR", ".local/"+id), Token: env("ADMIN_TOKEN", "local-demo-token"),
 		Initial: dynamo.Membership{Epoch: 1, Members: make(map[string]dynamo.Member)},
@@ -106,8 +107,29 @@ func run() error {
 			slog.Error("storage close", "error", err)
 		}
 	}()
+	var handler http.Handler = node
+	if key := os.Getenv("LOCAL_CONTROL_TOKEN"); key != "" {
+		mux := http.NewServeMux()
+		mux.Handle("/", node)
+		mux.HandleFunc("/_local/control", func(w http.ResponseWriter, r *http.Request) {
+			if subtle.ConstantTimeCompare([]byte(r.Header.Get("Authorization")), []byte("Bearer "+key)) != 1 {
+				http.Error(w, "local control authentication required", http.StatusUnauthorized)
+				return
+			}
+			switch r.Method {
+			case http.MethodGet:
+				w.WriteHeader(http.StatusNoContent)
+			case http.MethodPost:
+				defer cancel()
+				w.WriteHeader(http.StatusNoContent)
+			default:
+				w.WriteHeader(http.StatusMethodNotAllowed)
+			}
+		})
+		handler = mux
+	}
 	server := &http.Server{
-		Addr: env("LISTEN", "127.0.0.1:8081"), Handler: node, ReadHeaderTimeout: 3 * time.Second,
+		Addr: env("LISTEN", "127.0.0.1:8181"), Handler: handler, ReadHeaderTimeout: 3 * time.Second,
 		ReadTimeout: 4 * time.Second, WriteTimeout: cfg.Deadline + 4*time.Second, IdleTimeout: 30 * time.Second,
 		MaxHeaderBytes: 24 << 10,
 	}

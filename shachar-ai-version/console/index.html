@@ -1,0 +1,113 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Dynamo Console</title>
+  <link rel="stylesheet" href="/styles.css">
+  <script src="/console.js" defer></script>
+</head>
+<body>
+  <header class="top">
+    <div class="shell masthead">
+      <a href="/" class="brand">Dynamo <span>Console</span></a>
+      <nav aria-label="Observability">
+        <a href="http://localhost:3100/d/dynamo-cluster" target="_blank" rel="noreferrer">Grafana ↗</a>
+        <a href="http://localhost:9190/targets" target="_blank" rel="noreferrer">Prometheus ↗</a>
+      </nav>
+    </div>
+  </header>
+  <main class="shell">
+    <section id="login" class="panel signin">
+      <h1>Connect to the cluster</h1>
+      <form id="login-form">
+        <label for="token">Admin token</label>
+        <div class="row">
+          <input id="token" type="password" autocomplete="current-password" required>
+          <button type="submit" class="primary">Connect</button>
+        </div>
+        <p id="login-error" role="alert"></p>
+      </form>
+    </section>
+    <div id="console" hidden>
+      <div class="heading">
+        <div><h1>Cluster overview</h1><p id="summary"></p></div>
+        <button id="disconnect" class="quiet">Disconnect</button>
+      </div>
+      <div class="overview">
+        <section class="panel node-panel">
+          <div class="panel-head"><h2>Nodes</h2><span id="deployment" class="meta"></span></div>
+          <div class="table-wrap">
+            <table>
+              <thead><tr><th>Node</th><th>Status</th><th>Keys</th><th>Hints</th><th>Recovery</th></tr></thead>
+              <tbody id="nodes"></tbody>
+            </table>
+          </div>
+        </section>
+        <section class="panel ring-panel">
+          <div class="panel-head"><h2>Hash ring</h2><span id="ring-meta" class="meta"></span></div>
+          <canvas width="340" height="260" id="ring" aria-label="Virtual token positions by node" role="img"></canvas>
+        </section>
+      </div>
+      <div class="columns">
+        <section class="panel">
+          <div class="panel-head"><h2>Key explorer</h2><span class="meta selected-label"></span></div>
+          <label for="key">Key</label>
+          <input id="key" value="cart" maxlength="256">
+          <label for="value">Value</label>
+          <textarea id="value" rows="2" placeholder="Add a value"></textarea>
+          <label for="context">Causal context</label>
+          <input id="context" placeholder="Filled automatically after GET">
+          <div class="row controls">
+            <button id="get" class="primary">GET</button><button id="put">PUT</button><button id="inspect">Inspect replicas</button>
+          </div>
+          <pre id="key-output" class="output" aria-live="polite" hidden></pre>
+        </section>
+        <section class="panel">
+          <div class="panel-head"><h2>Faults and recovery</h2><span class="meta selected-label"></span></div>
+          <form id="fault-form">
+            <label for="blocked">Blocked peers</label>
+            <input id="blocked" placeholder="n2, n4">
+            <label for="latency">Outbound delay in milliseconds</label>
+            <input id="latency" type="number" min="0" max="10000" value="0">
+            <div class="row controls">
+              <button type="submit" class="primary">Apply fault</button><button id="heal" type="button">Heal links</button>
+            </div>
+          </form>
+          <div class="row controls section-line">
+            <button id="stop" class="danger">Stop process</button><button id="start">Start process</button>
+            <button id="handoff">Run handoff</button><button id="repair">Run repair</button>
+          </div>
+          <p id="fault-output" class="feedback" role="status"></p>
+        </section>
+        <section class="panel">
+          <div class="panel-head"><h2>Membership</h2><span class="meta selected-label"></span></div>
+          <form id="membership-form">
+            <label for="member">Member ID</label>
+            <select id="member"></select>
+            <label for="origin">Peer origin</label>
+            <input id="origin" type="url" required>
+            <div class="row controls">
+              <button type="submit" class="primary">Add member</button><button id="remove" type="button" class="danger">Remove member</button>
+            </div>
+          </form>
+          <p id="membership-output" class="feedback" role="status"></p>
+        </section>
+        <section class="panel">
+          <div class="panel-head"><h2>Workload</h2><span class="meta" id="workload-state"></span></div>
+          <form id="load-form">
+            <div class="fields">
+              <label>Requests per second<input name="rate" type="number" min="1" max="5000" value="500" required></label>
+              <label>Duration in seconds<input name="seconds" type="number" min="1" max="600" value="30" required></label>
+              <label>Reads (%)<input name="reads" type="number" min="0" max="100" value="80" required></label>
+              <label>Value bytes<input name="size" type="number" min="0" max="4096" value="1024" required></label>
+            </div>
+            <div class="row controls"><button type="submit" class="primary">Run workload</button></div>
+          </form>
+          <pre class="output" id="workload-output" aria-live="polite" hidden></pre>
+        </section>
+      </div>
+    </div>
+  </main>
+</body>
+</html>
