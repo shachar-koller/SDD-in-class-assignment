@@ -8,6 +8,15 @@
 
 ## 3. High-Level Architecture
 - we need a database avail 24/7 for users to add to cart and never fail
+- we have lots of servers running around the world, and lots of nodes on each server
+- no matter what happens, there always needs to be a server that accepts the user request
+  - even if it means some nodes go "out of date" and fall behind, nodes #1 priority should be always accepting a user request
+- query model:
+  - key:value store
+  - all state in our system is stored as binary objects mapped to by a key
+  - we don't need anything more complicated than that
+- because we priotiize availability, we don't need to be fully ACID (Atomicity, Consistency, Isolation, Durability)
+  - for example we don't really need to be strongly consistent. we're okay with nodes going out of date slightly if it means 100% availability
 
 ## 4. System Components
 ### 4.1 Request Coordinator
