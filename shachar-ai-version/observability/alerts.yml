@@ -1,0 +1,16 @@
+groups:
+  - name: dynamo
+    rules:
+      - alert: DynamoNodeDown
+        expr: up{job="dynamo"} == 0
+        for: 15s
+      - alert: DynamoAvailabilityBelowTarget
+        expr: |
+          (
+            sum by (method) (rate(dynamo_requests_total{code=~"200|404"}[1m]))
+            / sum by (method) (rate(dynamo_requests_total{code=~"200|404|503"}[1m]))
+          ) < 0.999
+        for: 1m
+      - alert: DynamoHintsBacklogged
+        expr: dynamo_pending_hints > 0
+        for: 1m
