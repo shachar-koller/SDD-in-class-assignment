@@ -1,0 +1,16 @@
+# Step 1: /speckit-constitution — set the ground rules
+1. We are building a replica of DYNAMODB for our distributed systems class
+2. we will upload a markdown file with a more detailed plan of our system
+3. make sure to get us an A
+4. make it work well and follow the spec of the dynamoDB PDF
+5. it shouldn't be overengineered, the point is educational, don't try to be TOO professional
+
+# Step 2: /speckit-specify — describe what to build
+- see the master markdown file (~/MASTER.md)
+
+# Step 3: /speckit-clarify — resolve ambiguities
+
+
+# Step 4: /speckit-plan — choose the tech stack
+
+# Step 5: /speckit-checklist — validate the spec

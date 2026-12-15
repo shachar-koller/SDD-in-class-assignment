@@ -3,11 +3,8 @@
 ## 1. System Overview
 
 Our system will be an implementation of Amazon Dynamo, a decentralized, highly available, distributed key-value storage system.
-
 The primary objective is to maximize availability, particularly for write operations, while maintaining durability and eventual consistency across multiple nodes.
-
 The system is designed around the example of an e-commerce shopping cart. Customers should be able to add items to their shopping carts even when individual servers fail, network partitions occur, or replicas temporarily contain inconsistent data.
-
 Rather than requiring immediate consistency across every replica, the system will allow temporary inconsistencies and reconcile them over time.
 
 The system will have no permanent leader and no single point of failure in its core storage architecture.
