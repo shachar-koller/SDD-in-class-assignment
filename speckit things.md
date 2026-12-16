@@ -1,3 +1,5 @@
+GUIDE — https://github.github.com/spec-kit/quickstart.html
+
 # Step 1: /speckit-constitution — set the ground rules
 1. We are building a replica of DYNAMODB for our distributed systems class
 2. we will upload a markdown file with a more detailed plan of our system
@@ -10,7 +12,14 @@
 
 # Step 3: /speckit-clarify — resolve ambiguities
 
-
 # Step 4: /speckit-plan — choose the tech stack
 
 # Step 5: /speckit-checklist — validate the spec
+
+# Step 6: /speckit-tasks — break the work down
+
+# Step 7: /speckit-analyze — check consistency
+
+# Step 8: /speckit-implement — build it
+
+# Step 9: /speckit-converge — verify completeness
