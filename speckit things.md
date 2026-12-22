@@ -11,10 +11,13 @@ GUIDE — https://github.github.com/spec-kit/quickstart.html
 - see the master markdown file (~/MASTER.md)
 
 # Step 3: /speckit-clarify — resolve ambiguities
+- asked us if MASTER and jack design disagree what to do
 
 # Step 4: /speckit-plan — choose the tech stack
+- 
 
 # Step 5: /speckit-checklist — validate the spec
+- optional, didn't do
 
 # Step 6: /speckit-tasks — break the work down
 
