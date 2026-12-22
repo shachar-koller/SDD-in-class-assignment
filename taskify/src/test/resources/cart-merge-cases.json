@@ -1,0 +1,39 @@
+[
+  {
+    "name": "different items are all kept",
+    "carts": [
+      {"items": [{"id": "book", "name": "Book", "priceCents": 1299, "quantity": 1}]},
+      {"items": [{"id": "lamp", "name": "Lamp", "priceCents": 2999, "quantity": 2}]}
+    ],
+    "merged": {"items": [
+      {"id": "book", "name": "Book", "priceCents": 1299, "quantity": 1},
+      {"id": "lamp", "name": "Lamp", "priceCents": 2999, "quantity": 2}
+    ]}
+  },
+  {
+    "name": "the larger quantity is kept",
+    "carts": [
+      {"items": [{"id": "book", "name": "Book", "priceCents": 1299, "quantity": 1}]},
+      {"items": [{"id": "book", "name": "Book", "priceCents": 1299, "quantity": 3}]}
+    ],
+    "merged": {"items": [{"id": "book", "name": "Book", "priceCents": 1299, "quantity": 3}]}
+  },
+  {
+    "name": "an item removed on one side reappears",
+    "carts": [
+      {"items": []},
+      {"items": [{"id": "mug", "name": "Mug", "priceCents": 999, "quantity": 1}]}
+    ],
+    "merged": {"items": [{"id": "mug", "name": "Mug", "priceCents": 999, "quantity": 1}]}
+  },
+  {
+    "name": "a different name or price is settled the same way everywhere",
+    "carts": [
+      {"items": [{"id": "book", "name": "Book", "priceCents": 1500, "quantity": 2}]},
+      {"items": [{"id": "book", "name": "Book", "priceCents": 1299, "quantity": 1}]},
+      {"items": [{"id": "book", "name": "Zebra Book", "priceCents": 100, "quantity": 1}]}
+    ],
+    "merged": {"items": [{"id": "book", "name": "Book", "priceCents": 1299, "quantity": 2}]}
+  },
+  {"name": "no carts give an empty cart", "carts": [], "merged": {"items": []}}
+]

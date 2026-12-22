@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Dynamo demo store</title>
+  <link rel="icon" href="data:,">
+  <link rel="stylesheet" href="style.css">
+  <script type="module" src="store.js"></script>
+</head>
+<body>
+  <header>
+    <h1>Demo store</h1>
+    <form id="shopper-form" class="row">
+      <label class="inline">Shopper <input name="shopper" value="alice" size="12" maxlength="64" required></label>
+      <button>Switch</button>
+    </form>
+    <label class="inline">Shop through <select id="through"></select></label>
+    <div class="right"><a class="button" href="index.html">Console</a></div>
+  </header>
+  <main>
+    <div class="two">
+      <section>
+        <h2>Products</h2>
+        <div id="products" class="products"></div>
+      </section>
+      <div class="stack">
+        <section>
+          <h2 id="cart-title">Cart</h2>
+          <div id="cart"></div>
+          <div class="row" style="margin-top: 12px"><button id="reload">Read cart again</button></div>
+          <p id="cart-message" class="message" role="status"></p>
+        </section>
+        <section>
+          <h2>What the store did</h2>
+          <ul id="feed" class="feed" aria-live="polite"></ul>
+        </section>
+      </div>
+    </div>
+    <section id="failures">
+      <h2>Cause a failure</h2>
+      <form id="login-form" class="row">
+        <label>Username <input name="user" autocomplete="username" required></label>
+        <label>Password <input name="password" type="password" autocomplete="current-password" required></label>
+        <button class="primary">Log in to control the cluster</button>
+      </form>
+      <div id="controls" class="stack" hidden>
+        <p class="muted" style="margin: 0">The cart is stored on its three home nodes. Select nodes in the table, then choose what happens to them.</p>
+        <div class="scroll"><table id="nodes"></table></div>
+        <div class="row">
+          <button class="danger" id="kill">Kill selected</button>
+          <button id="start">Restart selected</button>
+          <button id="corrupt">Damage this cart on selected</button>
+        </div>
+        <div class="row">
+          <span id="sides" class="row"></span>
+          <button id="split">Split cluster</button>
+          <button id="heal">Heal</button>
+        </div>
+      </div>
+      <p id="failure-message" class="message" role="status"></p>
+    </section>
+  </main>
+</body>
+</html>

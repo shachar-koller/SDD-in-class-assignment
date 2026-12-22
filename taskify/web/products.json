@@ -1,0 +1,12 @@
+{
+  "products": [
+    {"id": "book", "name": "Distributed Systems Book", "priceCents": 5499, "picture": "📘"},
+    {"id": "lamp", "name": "Desk Lamp", "priceCents": 2999, "picture": "💡"},
+    {"id": "mug", "name": "Coffee Mug", "priceCents": 1299, "picture": "☕"},
+    {"id": "headphones", "name": "Headphones", "priceCents": 7999, "picture": "🎧"},
+    {"id": "backpack", "name": "Backpack", "priceCents": 6499, "picture": "🎒"},
+    {"id": "plant", "name": "House Plant", "priceCents": 1899, "picture": "🪴"},
+    {"id": "clock", "name": "Vector Clock", "priceCents": 2499, "picture": "⏰"},
+    {"id": "ring", "name": "Hash Ring", "priceCents": 9999, "picture": "💍"}
+  ]
+}

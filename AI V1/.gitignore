@@ -1,5 +1,0 @@
-target/
-data/
-.env
-*.log
-__pycache__/

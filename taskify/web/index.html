@@ -1,0 +1,120 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Dynamo console</title>
+  <link rel="icon" href="data:,">
+  <link rel="stylesheet" href="style.css">
+  <script type="module" src="console.js"></script>
+</head>
+<body>
+  <header>
+    <h1>Dynamo console</h1>
+    <nav role="tablist" id="tabs" hidden>
+      <button role="tab" id="tab-cluster" aria-controls="cluster" aria-selected="true">Cluster</button>
+      <button role="tab" id="tab-metrics" aria-controls="metrics" aria-selected="false">Metrics</button>
+    </nav>
+    <div class="right">
+      <a class="button" href="store.html">Demo store</a>
+      <button id="connection-toggle">Connection</button>
+      <span id="who" class="muted"></span>
+      <button id="logout" hidden>Log out</button>
+    </div>
+  </header>
+
+  <main id="connection" hidden>
+    <section>
+      <h2>Connection</h2>
+      <form id="connection-form" class="row">
+        <label>Node address, with {n} for the number <input name="nodes" size="34" required></label>
+        <label>Control service address <input name="control" size="30" required></label>
+        <button class="primary">Save</button>
+        <button type="button" id="connection-reset">Use defaults</button>
+      </form>
+      <p id="connection-message" class="message" role="status"></p>
+    </section>
+  </main>
+
+  <main id="login">
+    <section>
+      <h2>Log in</h2>
+      <form id="login-form" class="row">
+        <label>Username <input name="user" autocomplete="username" required></label>
+        <label>Password <input name="password" type="password" autocomplete="current-password" required></label>
+        <button class="primary">Log in</button>
+      </form>
+      <p id="login-message" class="message" role="status"></p>
+    </section>
+  </main>
+
+  <main id="cluster" role="tabpanel" aria-labelledby="tab-cluster" hidden>
+    <section id="banner" class="banner" hidden></section>
+    <section>
+      <h2>Nodes</h2>
+      <div class="scroll"><table id="nodes"></table></div>
+      <div class="row" style="margin-top: 12px"><button id="add-node">Add a node</button></div>
+      <p id="nodes-message" class="message" role="status"></p>
+    </section>
+    <div class="two">
+      <section>
+        <h2>Hash ring</h2>
+        <p class="muted">Each line is one virtual position. Select a node to show only its positions.</p>
+        <svg id="ring" viewBox="0 0 400 400" role="img" aria-label="Hash ring"></svg>
+        <div id="ring-legend" class="legend"></div>
+      </section>
+      <div class="stack">
+        <section>
+          <h2>Look up or change a key</h2>
+          <form id="key-form" class="row">
+            <label>Key <input name="key" value="cart:alice" required maxlength="256"></label>
+            <label>New value <input name="value"></label>
+            <button class="primary" name="action" value="get">Get</button>
+            <button name="action" value="put">Put</button>
+          </form>
+          <p id="key-message" class="message" role="status"></p>
+          <div id="key-result"></div>
+        </section>
+        <section>
+          <h2>Settings</h2>
+          <form id="settings-form">
+            <div class="row" id="settings-main"></div>
+            <details style="margin: 12px 0"><summary>More settings</summary><div class="row" id="settings-more" style="margin-top: 8px"></div></details>
+            <button class="primary">Save</button>
+          </form>
+          <p id="settings-message" class="message" role="status"></p>
+        </section>
+        <section>
+          <h2>Split the cluster</h2>
+          <div id="sides" class="row"></div>
+          <div class="row" style="margin-top: 12px"><button id="split">Split</button><button id="heal">Heal</button></div>
+          <p id="split-message" class="message" role="status"></p>
+        </section>
+      </div>
+    </div>
+    <section>
+      <h2>Who sees whom</h2>
+      <p class="muted">Each row is one node's own opinion of the others. Rows for silent nodes were passed on by gossip.</p>
+      <div class="scroll"><table id="views"></table></div>
+    </section>
+    <section>
+      <h2>Recent events</h2>
+      <div class="scroll"><table id="logs"></table></div>
+    </section>
+    <section>
+      <h2>Audit trail</h2>
+      <div class="scroll"><table id="audit"></table></div>
+    </section>
+  </main>
+
+  <main id="metrics" role="tabpanel" aria-labelledby="tab-metrics" hidden>
+    <div class="row">
+      <span class="muted">Last 10 minutes, updated every 5 seconds.</span>
+      <label class="inline"><input type="checkbox" id="as-table"> Show as tables</label>
+      <a class="button" href="http://localhost:3000" target="_blank" rel="noopener">Open Grafana</a>
+    </div>
+    <p id="metrics-message" class="message" role="status"></p>
+    <div class="two" id="charts"></div>
+  </main>
+</body>
+</html>

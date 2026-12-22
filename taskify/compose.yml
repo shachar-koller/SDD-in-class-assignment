@@ -1,0 +1,145 @@
+# Five storage nodes, three spares, the control service and monitoring.
+# Every port is open on this computer only.
+name: dynamo
+
+x-login: &login
+  DYNAMO_USER: ${DYNAMO_USER:?Copy .env.example to .env first}
+  DYNAMO_PASSWORD: ${DYNAMO_PASSWORD:?Copy .env.example to .env first}
+  DYNAMO_CLUSTER_SECRET: ${DYNAMO_CLUSTER_SECRET:?Copy .env.example to .env first}
+  DYNAMO_ALLOWED_ORIGINS: ${DYNAMO_ALLOWED_ORIGINS:-http://localhost:8090,http://127.0.0.1:8090}
+
+x-node: &node
+  build: .
+  image: dynamo:local
+
+x-node-settings: &node-settings
+  <<: *login
+  PORT: 8080
+  VIRTUAL_NODES: ${VIRTUAL_NODES:-128}
+  SEEDS: node1=node1:8080,node2=node2:8080,node3=node3:8080,node4=node4:8080,node5=node5:8080
+  OTEL_EXPORTER_OTLP_ENDPOINT: http://collector:4318
+
+services:
+  node1:
+    <<: *node
+    container_name: dynamo-node1
+    environment:
+      <<: *node-settings
+      NODE_ID: node1
+    ports: ["127.0.0.1:${NODE_PORT_PREFIX:-808}1:8080"]
+    volumes: ["node1:/data"]
+
+  node2:
+    <<: *node
+    container_name: dynamo-node2
+    environment:
+      <<: *node-settings
+      NODE_ID: node2
+    ports: ["127.0.0.1:${NODE_PORT_PREFIX:-808}2:8080"]
+    volumes: ["node2:/data"]
+
+  node3:
+    <<: *node
+    container_name: dynamo-node3
+    environment:
+      <<: *node-settings
+      NODE_ID: node3
+    ports: ["127.0.0.1:${NODE_PORT_PREFIX:-808}3:8080"]
+    volumes: ["node3:/data"]
+
+  node4:
+    <<: *node
+    container_name: dynamo-node4
+    environment:
+      <<: *node-settings
+      NODE_ID: node4
+    ports: ["127.0.0.1:${NODE_PORT_PREFIX:-808}4:8080"]
+    volumes: ["node4:/data"]
+
+  node5:
+    <<: *node
+    container_name: dynamo-node5
+    environment:
+      <<: *node-settings
+      NODE_ID: node5
+    ports: ["127.0.0.1:${NODE_PORT_PREFIX:-808}5:8080"]
+    volumes: ["node5:/data"]
+
+  node6:
+    <<: *node
+    container_name: dynamo-node6
+    environment:
+      <<: *node-settings
+      NODE_ID: node6
+    ports: ["127.0.0.1:${NODE_PORT_PREFIX:-808}6:8080"]
+    volumes: ["node6:/data"]
+    profiles: [spare]
+
+  node7:
+    <<: *node
+    container_name: dynamo-node7
+    environment:
+      <<: *node-settings
+      NODE_ID: node7
+    ports: ["127.0.0.1:${NODE_PORT_PREFIX:-808}7:8080"]
+    volumes: ["node7:/data"]
+    profiles: [spare]
+
+  node8:
+    <<: *node
+    container_name: dynamo-node8
+    environment:
+      <<: *node-settings
+      NODE_ID: node8
+    ports: ["127.0.0.1:${NODE_PORT_PREFIX:-808}8:8080"]
+    volumes: ["node8:/data"]
+    profiles: [spare]
+
+  control:
+    <<: *node
+    container_name: dynamo-control
+    command: ["java", "-cp", "/app/dynamo.jar", "dynamo.control.ControlMain"]
+    environment:
+      <<: *login
+      PORT: 8090
+      NODE_PORT_PREFIX: ${NODE_PORT_PREFIX:-808}
+    ports: ["127.0.0.1:8090:8090"]
+    volumes:
+      - control:/data
+      # Needed to kill and start nodes. This gives the service full control of Docker.
+      - /var/run/docker.sock:/var/run/docker.sock
+
+  collector:
+    image: otel/opentelemetry-collector-contrib:0.167.0
+    container_name: dynamo-collector
+    command: ["--config=/etc/collector.yml"]
+    volumes: ["./observability/collector.yml:/etc/collector.yml:ro"]
+
+  prometheus:
+    image: prom/prometheus:v3.17.0
+    container_name: dynamo-prometheus
+    ports: ["127.0.0.1:9090:9090"]
+    volumes: ["./observability/prometheus.yml:/etc/prometheus/prometheus.yml:ro"]
+
+  grafana:
+    image: grafana/grafana:13.4.1
+    container_name: dynamo-grafana
+    environment:
+      GF_SECURITY_ADMIN_USER: ${DYNAMO_USER:?Copy .env.example to .env first}
+      GF_SECURITY_ADMIN_PASSWORD: ${DYNAMO_PASSWORD:?Copy .env.example to .env first}
+      GF_AUTH_ANONYMOUS_ENABLED: "true"
+      GF_AUTH_ANONYMOUS_ORG_ROLE: Viewer
+      GF_DASHBOARDS_DEFAULT_HOME_DASHBOARD_PATH: /etc/grafana/provisioning/dashboards/dynamo.json
+    ports: ["127.0.0.1:3000:3000"]
+    volumes: ["./observability/grafana:/etc/grafana/provisioning:ro"]
+
+volumes:
+  node1:
+  node2:
+  node3:
+  node4:
+  node5:
+  node6:
+  node7:
+  node8:
+  control:
