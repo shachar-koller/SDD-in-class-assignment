@@ -23,3 +23,7 @@ GUIDE — https://github.github.com/spec-kit/quickstart.html
 # Step 8: /speckit-implement — build it
 
 # Step 9: /speckit-converge — verify completeness
+
+
+continue with:
+claude --resume 3d3211ae-0f74-4fdc-b715-ed2bda764b8b
